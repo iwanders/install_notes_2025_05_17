@@ -49,11 +49,11 @@ apt upgrade --without-new-pkgs
 ```
 
 Which shows:
-````
+```
 927 upgraded, 0 newly installed, 0 to remove and 1051 not upgraded.
 Need to get 849 MB of archives.
 After this operation, 284 MB of additional disk space will be used.
-Do you want to continue? [Y/n] 
+Do you want to continue? [Y/n]
 ```
 
 While running this I lost the font used by gtk in Mate, so all ui-fonts became rectangles for characters, wait patiently, it'll come back at a later stage in the install process.
@@ -193,7 +193,7 @@ Select these in the `System -> Preferences -> Look and Feel -> Appearance` menu,
 the button window decoration as you see fit. Install `mate-tweak` and use it to hide the homedir
 from the Desktop, and set a solid background color.
 
-Next up, rightclick the workspace switcher to set the desired number of workspaces. Go into the 
+Next up, rightclick the workspace switcher to set the desired number of workspaces. Go into the
 `Preferences -> Hardware -> Keyboard Shortcut` settings and modify the work space switching to use
 `mod4+{up,left,right,down}` (mod4=winkey) for switching workspaces. Do not forget to disable the
 minimize and maximize hotkeys, since they overlap with `mod4+{up,down}` and glitch the switching
@@ -222,7 +222,7 @@ After which we install Rust using the recommended shellscript to install `rustup
 This installs `rustup` and `cargo` into the `/workspace/ivor/` directory instead of into my homedir.
 
 Now that we can build, the linker fails, which is fixed by adding the `libudev-dev libx11-dev libxext-dev` dependencies.
-Then we run `usermod -aG dialout ivor` to add ourselves to the `dialout` group such that we can 
+Then we run `usermod -aG dialout ivor` to add ourselves to the `dialout` group such that we can
 interact with the serial interface, log out, log back in, and it comes up because the default startup
 applications are still set from mounting the homedir.
 
@@ -295,7 +295,7 @@ apt install hplip
 ```
 
 Okay, that still complains, internet says `hp-setup -u -i` to run, which claims my password is incorrect.
-And running it as root fails... 
+And running it as root fails...
 
 Inspecting `/usr/share/hplip/base/password.py` shows that it is trying to use `su` to do things, which is
 a no-go, changing that line in the `AUTH_TYPES` dictionary to `'debian': 'sudo'` makes things work.
@@ -314,7 +314,3 @@ We follow an example from [this wiki page](https://github.com/coldfix/udiskie/wi
 file is slightly modified from the linked example.
 - Logout, log back in, restart the `polkit` service.
 - We can mount drives without typing the sudo password.
-
-
-
-
