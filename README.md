@@ -314,3 +314,12 @@ We follow an example from [this wiki page](https://github.com/coldfix/udiskie/wi
 file is slightly modified from the linked example.
 - Logout, log back in, restart the `polkit` service.
 - We can mount drives without typing the sudo password.
+
+## Note on thermal
+For the sensors on the motherboard (tuf gaming b760m-plus wifi) the following modules need to be loaded:
+```
+coretemp
+nct6775
+```
+which can be done by adding these lines to `/etc/modules`, after that we can see the motherboard temperatures and chassis fans.
+This can also be done automatically by `sensors-detect`.
