@@ -323,3 +323,21 @@ nct6775
 ```
 which can be done by adding these lines to `/etc/modules`, after that we can see the motherboard temperatures and chassis fans.
 This can also be done automatically by `sensors-detect`.
+
+## Bash completion for aliases
+
+I used to have this on Ubuntu:
+```bash
+alias transfersync='rsync -a --append -v --progress --old-args '
+_completion_loader rsync
+complete -o nospace -F _rsync transfersync
+```
+
+but `_completion_loader` seems to no longer do anything and the names changed, it should now be:
+
+```bash
+alias transfersync='rsync -a --append -v --progress --old-args '
+. /usr/share/bash-completion/completions/rsync
+complete -o nospace -F _comp_cmd_rsync transfersync
+```
+
