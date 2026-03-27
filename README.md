@@ -1,3 +1,170 @@
+# Switching nvidia drivers.
+
+Need a newer version of CUDA, so switching from Debian's drivers which offer 12.4 only to NVIDIA's apt mirror.
+
+Main instructions: https://docs.nvidia.com/datacenter/tesla/driver-installation-guide/debian.html
+Note that URLs have `${distro}` and `${arch}` in them.
+
+
+Cleaned house with:
+```
+apt remove  nvidia-cuda-toolkit  nvidia-cuda-toolkit-doc  nvidia-cuda-gdb  nvidia-cuda-dev:amd64
+```
+followed by an autoremove, which nuked:
+```
+REMOVING:
+  nvidia-cuda-dev  nvidia-cuda-gdb  nvidia-cuda-toolkit  nvidia-cuda-toolkit-doc
+REMOVING:                       
+  fonts-font-awesome       libcu++-dev      libcupti12          libibverbs1   libnppisu12            libnvtoolsext1             linux-headers-6.1.0-37-amd64   nvidia-profiler
+  fonts-lato               libcub-dev       libcurand10         libllvm17t64  libnppitc12            libnvvm4                   linux-headers-6.1.0-37-common  nvidia-visual-profiler
+  g++-13                   libcublas12      libcusolver11       libnppc12     libnpps12              libopenh264-7              linux-image-6.1.0-37-amd64     ocl-icd-opencl-dev
+  g++-13-x86-64-linux-gnu  libcublaslt12    libcusolvermg11     libnppial12   libnvblas12            librdmacm1t64              linux-kbuild-6.1               opencl-c-headers
+  ibverbs-providers        libcudart12      libcusparse12       libnppicc12   libnvfatbin12          libstdc++-13-dev           nsight-compute                 opencl-clhpp-headers
+  libaccinj64-12.4         libcufft11       libflac12           libnppidei12  libnvidia-ml-dev       libtbb-dev                 nsight-compute-target          sphinx-rtd-theme-common
+  libamd-comgr2            libcufftw11      libhsa-runtime64-1  libnppif12    libnvjitlink12         libthrust-dev              nsight-systems
+  libamdhip64-5            libcuinj64-12.4  libhsakmt1          libnppig12    libnvjpeg12            libucx0                    nsight-systems-target
+  libatk-wrapper-java      libcupti-dev     libibmad5           libnppim12    libnvrtc-builtins12.4  libvdpau-dev               nvidia-opencl-dev
+  libatk-wrapper-java-jni  libcupti-doc     libibumad3          libnppist12   libnvrtc12             linux-compiler-gcc-12-x86  nvidia-openjdk-8-jre
+
+
+```
+
+The keyring url is a 404 for debian, but it's probably the same keyring as ubuntu?
+```
+wget https://developer.download.nvidia.com/compute/cuda/repos/debian13/x86_64/cuda-archive-keyring.gpg
+```
+is a 404, I used
+```
+wget https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2404/x86_64/cuda-archive-keyring.gpg
+```
+And got no key warnings when installing.
+
+I pinned on the latest stable;
+```
+apt install nvidia-driver-pinning-595.58.03
+```
+Note the instructions state to do this prior to installing the driver for the best experience, I presume it explodes if you do this after installing the wrong driver. This resulted in:
+```
+Upgrading:
+  firmware-nvidia-gsp   libgles-nvidia2       libnvidia-allocator1:i386  libnvidia-encode1:i386    libnvidia-ml1                   nvidia-driver-libs       nvidia-persistenced
+  libcuda1              libgles-nvidia2:i386  libnvidia-cfg1             libnvidia-glcore          libnvidia-nvvm4                 nvidia-driver-libs:i386  nvidia-smi
+  libcuda1:i386         libglx-nvidia0        libnvidia-egl-gbm1         libnvidia-glcore:i386     libnvidia-pkcs11-openssl3       nvidia-egl-icd           nvidia-vdpau-driver
+  libegl-nvidia0        libglx-nvidia0:i386   libnvidia-egl-gbm1:i386    libnvidia-glvkspirv       libnvidia-ptxjitcompiler1       nvidia-kernel-dkms       nvidia-vulkan-icd
+  libegl-nvidia0:i386   libnvcuvid1           libnvidia-eglcore          libnvidia-glvkspirv:i386  libnvidia-ptxjitcompiler1:i386  nvidia-kernel-support    nvidia-vulkan-icd:i386
+  libgles-nvidia1       libnvcuvid1:i386      libnvidia-eglcore:i386     libnvidia-gpucomp         libnvidia-rtcore                nvidia-modprobe          xserver-xorg-video-nvidia
+  libgles-nvidia1:i386  libnvidia-allocator1  libnvidia-encode1          libnvidia-gpucomp:i386    nvidia-driver                   nvidia-opencl-icd
+
+Installing:
+  nvidia-driver-pinning-595.58.03
+
+Installing dependencies:
+  libnvidia-api1           libnvidia-egl-wayland21:i386  libnvidia-egl-xcb1:i386  libnvidia-egl-xlib1:i386  libnvidia-ngx1     libnvidia-vksc-core
+  libnvidia-egl-wayland21  libnvidia-egl-xcb1            libnvidia-egl-xlib1      libnvidia-ml1:i386        libnvidia-nvvm704
+
+REMOVING:
+  libgl1-nvidia-glvnd-glx       nvidia-alternative  nvidia-driver-bin  nvidia-egl-icd:i386       nvidia-kernel-common  nvidia-opencl-common  nvidia-suspend-common
+  libgl1-nvidia-glvnd-glx:i386  nvidia-detect       nvidia-egl-common  nvidia-installer-cleanup  nvidia-legacy-check   nvidia-support        nvidia-vulkan-common
+
+```
+
+And then 
+```
+apt -V install nvidia-open
+```
+
+Which gives
+```
+Upgrading:
+   libxnvctrl0 (535.171.04-1+b2 => 595.58.03-1)
+   nvidia-settings (550.163.01-1 => 595.58.03-1)
+
+Installing:
+   nvidia-open (595.58.03-1)
+
+Installing dependencies:
+   libcudadebugger1 (595.58.03-1)
+   libnvidia-fbc1 (595.58.03-1)
+   libnvidia-opticalflow1 (595.58.03-1)
+   libnvidia-present (595.58.03-1)
+   libnvidia-sandboxutils (595.58.03-1)
+   libnvidia-tileiras (595.58.03-1)
+   libnvoptix1 (595.58.03-1)
+   nvidia-driver-cuda (595.58.03-1)
+   nvidia-kernel-open-dkms (595.58.03-1)
+   nvidia-xconfig (595.58.03-1)
+
+Suggested packages:
+   libnvidia-fbc
+   nvidia-driver-pinning-595 (595-1)
+
+REMOVING:
+   nvidia-kernel-dkms (595.58.03-1)
+   nvidia-smi (595.58.03-1)
+
+```
+
+Seems to have succeeded, going for the reboot.
+
+Well, that resulted in lightdm not starting. Switching to the non-open kernel modules with;
+```
+apt -V install cuda-drivers
+```
+hopefully that works.
+
+Okay, that took an hour to resolve... I forgot I did a kernel update and then dkms was out of sync... and then nouveau hijacked the graphics card.
+
+Had to blacklist nouveau and then do `update-initramfs -u` and the last commands I did were:
+```
+  451  apt install nvidia-open
+  452  dkms autoinstall 
+  453  apt install nvidia-driver
+  454  apt install nvidia-kernel-dkms
+```
+
+It still takes considerable time to go from lightdm to the actual desktop, but it does get there. Oh, and we're now on mesa...  lets  try this again, but now with a different pin;
+```
+apt remove nvidia-*
+apt remove libnvidia-*
+apt autoremove
+```
+
+And then the fresh run:
+
+```
+apt install nvidia-driver-pinning-610
+apt install nvidia-open
+
+Upgrading:                      
+  libglx-nvidia0:i386  nvidia-vulkan-icd:i386
+
+Installing:
+  nvidia-open
+
+Installing dependencies:
+  dkms                  libgles-nvidia2            libnvidia-cfg1                libnvidia-eglcore    libnvidia-nvvm704               libnvidia-vksc-core      nvidia-kernel-support
+  firmware-nvidia-gsp   libgles-nvidia2:i386       libnvidia-egl-gbm1            libnvidia-encode1    libnvidia-opticalflow1          libnvoptix1              nvidia-modprobe
+  libcuda1              libgles1:i386              libnvidia-egl-gbm1:i386       libnvidia-fbc1       libnvidia-pkcs11-openssl3       libopengl0:i386          nvidia-opencl-icd
+  libcuda1:i386         libgles2:i386              libnvidia-egl-wayland21       libnvidia-glcore     libnvidia-present               nvidia-driver            nvidia-persistenced
+  libcudadebugger1      libglx-nvidia0             libnvidia-egl-wayland21:i386  libnvidia-glvkspirv  libnvidia-ptxjitcompiler1       nvidia-driver-cuda       nvidia-settings
+  libegl-nvidia0        libnvcuvid1                libnvidia-egl-xcb1            libnvidia-gpucomp    libnvidia-ptxjitcompiler1:i386  nvidia-driver-libs       nvidia-vdpau-driver
+  libegl-nvidia0:i386   libnvidia-allocator1       libnvidia-egl-xcb1:i386       libnvidia-ml1        libnvidia-rtcore                nvidia-driver-libs:i386  nvidia-vulkan-icd
+  libgles-nvidia1       libnvidia-allocator1:i386  libnvidia-egl-xlib1           libnvidia-ngx1       libnvidia-sandboxutils          nvidia-egl-icd           nvidia-xconfig
+  libgles-nvidia1:i386  libnvidia-api1             libnvidia-egl-xlib1:i386      libnvidia-nvvm4      libnvidia-tileiras              nvidia-kernel-open-dkms  xserver-xorg-video-nvidia
+
+Suggested packages:
+  menu  nvidia-driver-pinning-595  libnvidia-fbc  vulkan-tools
+
+Summary:
+  Upgrading: 2, Installing: 64, Removing: 0, Not Upgrading: 0
+  Download size: 326 MB
+  Space needed: 1,154 MB / 1,544 GB available
+
+Continue? [Y/n] 
+
+```
+
+Yes, now things look good, we see 13.2 in nvidia-smi, and `glxinfo | grep -i vendor` reprots NVIDIA Corporation
+
 # Upgrade to Debian 13 (Trixie)
 
 Notes on my Debian Bookworm Install [below](#install-notes-debian-1210-bookworm).
