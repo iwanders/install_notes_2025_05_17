@@ -163,7 +163,37 @@ Continue? [Y/n]
 
 ```
 
-Yes, now things look good, we see 13.2 in nvidia-smi, and `glxinfo | grep -i vendor` reprots NVIDIA Corporation
+Yes, now things look good, we see 13.2 in nvidia-smi, and `glxinfo | grep -i vendor` reports NVIDIA Corporation
+
+
+Installing the cuda toolkit is now in `cuda-toolkit`;
+```
+Installing:                     
+  cuda-toolkit
+
+Installing dependencies:
+  ca-certificates-java          cuda-cuxxfilt-13-2        cuda-nvml-dev-13-2      cuda-toolkit-13-2-config-common  libcublas-13-2           libcusolver-dev-13-2   libnvptxcompiler-13-2
+  cuda-cccl-13-2                cuda-documentation-13-2   cuda-nvprune-13-2       cuda-toolkit-13-config-common    libcublas-dev-13-2       libcusparse-13-2       libnvvm-13-2
+  cuda-command-line-tools-13-2  cuda-driver-dev-13-2      cuda-nvrtc-13-2         cuda-toolkit-config-common       libcufft-13-2            libcusparse-dev-13-2   nsight-compute-2026.1.0
+  cuda-compiler-13-2            cuda-gdb-13-2             cuda-nvrtc-dev-13-2     cuda-tools-13-2                  libcufft-dev-13-2        libnpp-13-2            nsight-systems-2025.6.3
+  cuda-crt-13-2                 cuda-libraries-13-2       cuda-nvtx-13-2          cuda-visual-tools-13-2           libcufile-13-2           libnpp-dev-13-2        openjdk-21-jre
+  cuda-cudart-13-2              cuda-libraries-dev-13-2   cuda-opencl-13-2        default-jre                      libcufile-dev-13-2       libnvfatbin-13-2       openjdk-21-jre-headless
+  cuda-cudart-dev-13-2          cuda-nsight-13-2          cuda-profiler-api-13-2  default-jre-headless             libcuobjclient-13-2      libnvfatbin-dev-13-2
+  cuda-culibos-dev-13-2         cuda-nsight-compute-13-2  cuda-sandbox-dev-13-2   gds-tools-13-2                   libcuobjclient-dev-13-2  libnvjitlink-13-2
+  cuda-cuobjdump-13-2           cuda-nsight-systems-13-2  cuda-sanitizer-13-2     java-common                      libcurand-13-2           libnvjitlink-dev-13-2
+  cuda-cupti-13-2               cuda-nvcc-13-2            cuda-tileiras-13-2      libatk-wrapper-java              libcurand-dev-13-2       libnvjpeg-13-2
+  cuda-cupti-dev-13-2           cuda-nvdisasm-13-2        cuda-toolkit-13-2       libatk-wrapper-java-jni          libcusolver-13-2         libnvjpeg-dev-13-2
+
+Suggested packages:
+  fonts-wqy-microhei  | fonts-wqy-zenhei  fonts-indic
+
+Summary:
+  Upgrading: 0, Installing: 73, Removing: 0, Not Upgrading: 0
+  Download size: 3,277 MB
+  Space needed: 6,619 MB / 1,515 GB available
+
+```
+
 
 # Upgrade to Debian 13 (Trixie)
 
