@@ -1,3 +1,45 @@
+# Adding swap
+
+Compiling pytorch with all cores can use all 64 GB of ram, adding a swap file to ensure we have a
+- somewhat graceful - degraded performance instead of just freezing and never coming back.
+
+There's sufficient diskspace on an NVMe drive, so lets go with a swap of 64 GB as well.
+
+Inspect current swap partitions/files;
+```
+swapon  --show
+```
+
+None active, so we create one and enable it.
+
+```
+fallocate -l 64G /swapfile
+chmod 600 /swapfile
+mkswap /swapfile
+```
+
+And lets make that permanent by adding it to `/etc/fstab`;
+```
+/swapfile      none    swap    sw      0       0
+```
+
+Full fstab now look like;
+```
+# <file system>             <mount point>  <type>  <options>  <dump>  <pass>
+UUID=34BA-42A2                            /boot/efi      vfat    defaults,noatime 0 2
+UUID=9fa62073-67d7-439a-80fa-2bce770afe99 /boot          ext4    defaults,noatime,discard 0 2
+/dev/mapper/luks-46fb5dac-36c9-4ac2-9046-f76ba66ff1e4 /              ext4    defaults,noatime,discard 0 1
+tmpfs                                     /tmp           tmpfs   defaults,noatime,mode=1777 0 0
+
+# And add the home partition, from crypttab.
+/dev/mapper/sdb2_crypt /home ext4 defaults 0 2
+
+# Swapfile of 64 gb at /swapfile
+/swapfile      none    swap    sw      0       0
+```
+
+
+
 # Switching nvidia drivers.
 
 Need a newer version of CUDA, so switching from Debian's drivers which offer 12.4 only to NVIDIA's apt mirror.
