@@ -538,3 +538,29 @@ alias transfersync='rsync -a --append -v --progress --old-args '
 complete -o nospace -F _comp_cmd_rsync transfersync
 ```
 
+
+
+# Shortcuts
+
+## Screenshot region
+```
+mate-screenshot -a
+```
+
+## Window screenshot
+Targeter:
+```
+#!/bin/bash
+
+xwininfo | grep -P "Window id: (0x[^ ]+)"  | grep -Po "0x[^ ]+" > /tmp/screenshot_window_handle.txt
+
+```
+
+
+Screenshot:
+```
+#!/bin/bash
+
+mkdir -p /tmp/screenshots
+import -silent -window $(cat /tmp/screenshot_window_handle.txt) /tmp/screenshots/screenshot_$(date +%s.%N).png
+```
