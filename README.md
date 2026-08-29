@@ -1,3 +1,47 @@
+# Pipewire
+
+Trying to switch to pipewire after reading [this article](https://lobste.rs/s/zhnpv1/easyeffects_should_be_part_every_linux) on equalisers in pipewire.
+The first comment points to https://autoeq.app/, which indeed has an equaliser profile for my headphones that sounds significantly better than it does without.
+
+Coming from Debian 12 pipewire is not actually the default on my current system. 
+
+Debian docs [here](https://wiki.debian.org/PipeWire#Debian_13) state it's just a matter of instlaling the pipewire package;
+```
+# apt install pipewire
+Installing:                     
+  pipewire
+
+Installing dependencies:
+  libconfig++11  libpipewire-0.3-modules  libxml++2.6-2v5  wireplumber
+  libffado2      libroc0.4                pipewire-bin
+  libopenfec1    libwireplumber-0.5-0     pipewire-pulse
+```
+
+After a reboot, we see;
+```
+$ pactl info
+...
+Server Name: PulseAudio (on PipeWire 1.4.2)
+```
+and audio still works.
+
+Installed easy effects with
+```
+apt install easyeffects
+```
+
+That's version 7.2.3 though, before the per-output configuration was introduced. In settings enable run at system start.
+
+To handle the two outputs I have we make two presets, between which we can toggle with:
+```
+$ easyeffects -l headphones
+$ easyeffects -l monitors
+```
+
+And we can just call that from the [ayatana_audio_sink_switcher](https://github.com/iwanders/ayatana_audio_sink_switcher) indicator I use for switching.
+
+
+
 # Adding swap
 
 Compiling pytorch with all cores can use all 64 GB of ram, adding a swap file to ensure we have a
