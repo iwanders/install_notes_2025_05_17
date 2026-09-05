@@ -46,11 +46,15 @@ So we make an evdev rule;
 ```
 
 evdev:input:b0003v046DpC538*
- KEYBOARD_KEY_70029=b  # Remap present button escape button to 'b', for a black screen.
- KEYBOARD_KEY_7003e=b  # Remap present button f5 button to 'b', for a black screen.
- KEYBOARD_KEY_70037=w  # Remap period button to 'w', for a white screen.
+ KEYBOARD_KEY_70029=reserved  # Drop key
+ KEYBOARD_KEY_7003e=reserved  # Drop key
+ KEYBOARD_KEY_70037=reserved  # Drop key
+ #KEYBOARD_KEY_70029=b  # Remap present button escape button to 'b', for a black screen.
+ #KEYBOARD_KEY_7003e=b  # Remap present button f5 button to 'b', for a black screen.
+ #KEYBOARD_KEY_70037=w  # Remap period button to 'w', for a white screen.
 
 ```
+Note; hex in the input rule MUST be upper case, the lines that are not commented out must directly follow the input line, and be indented with a single space.
 
 Copy the `99-logitech-r400-mods.hwdb` file to `/etc/udev/hwdb.d/`.
 
@@ -63,7 +67,6 @@ Then make it take effect with, don't actually need to replug it.
 cp 99-logitech-r400-mods.hwdb /etc/udev/hwdb.d/ && systemd-hwdb update && udevadm trigger && echo $?
 ```
 
-Note; hex in the input rule MUST be upper case.
 
 
 # Pipewire
