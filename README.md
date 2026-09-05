@@ -1,3 +1,61 @@
+# Logitech USB presenter
+
+Got an R400 presentation dongle, but the 'start presentation' button cycles between escape and f5, both of which are not buttons I want to be able to press while presenting from a fullscreen browser.
+
+So we're going to intercept those keys and zero them out.
+```
+# apt install evemu-tools evtest
+```
+
+```
+# evemu-describe
+<select 26>
+# Input device name: "Logitech USB Receiver"
+# Input device ID: bus 0x03 vendor 0x46d product 0xc538 version 0x111
+# I: 0003 046d c538 0111
+```
+
+Next, collect the keys with:
+```
+# evtest
+<select 26>
+Event: time 1788623612.359251, type 4 (EV_MSC), code 4 (MSC_SCAN), value 70029
+Event: time 1788623612.359251, type 1 (EV_KEY), code 1 (KEY_ESC), value 0
+
+Event: time 1788623613.167253, type 4 (EV_MSC), code 4 (MSC_SCAN), value 7003e
+Event: time 1788623613.167253, type 1 (EV_KEY), code 63 (KEY_F5), value 1
+
+Event: time 1788623614.983246, type 4 (EV_MSC), code 4 (MSC_SCAN), value 7004e
+Event: time 1788623614.983246, type 1 (EV_KEY), code 109 (KEY_PAGEDOWN), value 0
+
+Event: time 1788623615.831244, type 4 (EV_MSC), code 4 (MSC_SCAN), value 7004b
+Event: time 1788623615.831244, type 1 (EV_KEY), code 104 (KEY_PAGEUP), value 1
+
+```
+
+
+So we make an evdev rule;
+```
+
+evdev:input:b0003v046DpC538*
+ KEYBOARD_KEY_70029=b  # Remap present button escape button to 'b'.
+
+```
+
+Copy the `99-logitech-r400-mods.hwdb` file to `/etc/udev/hwdb.d/`.
+
+Then makje it take effect with:
+```
+# systemd-hwdb update
+# udevadm trigger
+
+# like: 
+cp 99-logitech-r400-mods.hwdb /etc/udev/hwdb.d/ && systemd-hwdb update && udevadm trigger && echo $?
+```
+
+Note; hex in the input rule MUST be upper case.
+
+
 # Pipewire
 
 Trying to switch to pipewire after reading [this article](https://lobste.rs/s/zhnpv1/easyeffects_should_be_part_every_linux) on equalisers in pipewire.
