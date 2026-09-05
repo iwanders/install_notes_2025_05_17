@@ -1,3 +1,5 @@
 
 evdev:input:b0003v046DpC538*
- KEYBOARD_KEY_70029=b  # Remap present button escape button to 'b'.
+ KEYBOARD_KEY_70029=b  # Remap present button escape button to 'b', for a black screen.
+ KEYBOARD_KEY_7003e=b  # Remap present button f5 button to 'b', for a black screen.
+ KEYBOARD_KEY_70037=w  # Remap period button to 'w', for a white screen.

@@ -19,17 +19,25 @@ Next, collect the keys with:
 ```
 # evtest
 <select 26>
+
+# Left 'present' button alternates between f5 and esc
 Event: time 1788623612.359251, type 4 (EV_MSC), code 4 (MSC_SCAN), value 70029
 Event: time 1788623612.359251, type 1 (EV_KEY), code 1 (KEY_ESC), value 0
 
 Event: time 1788623613.167253, type 4 (EV_MSC), code 4 (MSC_SCAN), value 7003e
 Event: time 1788623613.167253, type 1 (EV_KEY), code 63 (KEY_F5), value 1
 
+# Next is page down, actually maps to 'Next' in xev.
 Event: time 1788623614.983246, type 4 (EV_MSC), code 4 (MSC_SCAN), value 7004e
 Event: time 1788623614.983246, type 1 (EV_KEY), code 109 (KEY_PAGEDOWN), value 0
 
+# Prev is pageup, maps to 'Prior' in xev.
 Event: time 1788623615.831244, type 4 (EV_MSC), code 4 (MSC_SCAN), value 7004b
 Event: time 1788623615.831244, type 1 (EV_KEY), code 104 (KEY_PAGEUP), value 1
+
+# The bottom right button is dot.
+Event: time 1788624345.223303, type 4 (EV_MSC), code 4 (MSC_SCAN), value 70037
+Event: time 1788624345.223303, type 1 (EV_KEY), code 52 (KEY_DOT), value 0
 
 ```
 
@@ -38,13 +46,15 @@ So we make an evdev rule;
 ```
 
 evdev:input:b0003v046DpC538*
- KEYBOARD_KEY_70029=b  # Remap present button escape button to 'b'.
+ KEYBOARD_KEY_70029=b  # Remap present button escape button to 'b', for a black screen.
+ KEYBOARD_KEY_7003e=b  # Remap present button f5 button to 'b', for a black screen.
+ KEYBOARD_KEY_70037=w  # Remap period button to 'w', for a white screen.
 
 ```
 
 Copy the `99-logitech-r400-mods.hwdb` file to `/etc/udev/hwdb.d/`.
 
-Then makje it take effect with:
+Then make it take effect with, don't actually need to replug it.
 ```
 # systemd-hwdb update
 # udevadm trigger
