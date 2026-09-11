@@ -1,3 +1,14 @@
+# The case of the disappearing startup application
+
+Displaylight starts by running [this](https://github.com/iwanders/displaylight_rs/blob/8e64b70d49c4279d32f6fe26b802f587bf0ef119/displaylight/run.sh) as a startup application.
+
+When I added another startup application that had the same `run.sh` as entrypoint with the screen name and binary changed, one of the two would disappear.
+
+Turns out that startup applications writes to `~/.config/autostart/`, and uses the name `run.sh.desktop` name, so one overwites the other. 
+
+Manually creating a  `~/.config/autostart/` seems to work, at least it shows up in the startup applications.
+
+
 # Logitech USB presenter
 
 Got an R400 presentation dongle, but the 'start presentation' button cycles between escape and f5, both of which are not buttons I want to be able to press while presenting from a fullscreen browser.
