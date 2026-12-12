@@ -10,6 +10,12 @@ STEAM_COMPAT_DATA_PATH="/workspace/ivor/program_name/prefix" %command%
 To move the prefix to the large disk, then the reporting of disk space usage in the installer is correct.
 
 
+Running winecfg for a prefix:
+```
+STEAM_COMPAT_DATA_PATH="/workspace/ivor/program_name/prefix/pfx"  WINEPREFIX="${STEAM_COMPAT_DATA_PATH}"  ~/.steam/steam/steamapps/common/"Proton - Experimental"/files/bin/wine winecfg
+```
+
+
 # The case of the disappearing startup application
 
 Displaylight starts by running [this](https://github.com/iwanders/displaylight_rs/blob/8e64b70d49c4279d32f6fe26b802f587bf0ef119/displaylight/run.sh) as a startup application.
